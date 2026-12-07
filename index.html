@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Slaters Design Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client proposal to read and approve, calm and exact
+   IDEA the portal itself: the page shows the real screens Slaters would use
+   PICTURE the job board wireframe in a browser frame, large under the title
+   COLOUR Slaters dark teal #0A3241 bands, white ground, electric blue #00ABDB accent, #F0F0F0 panels
+   TYPE Inter 800 display + Inter text (Slaters brand typeface)
+   LAYOUT teal band with title then the board full width; sections below as text beside wireframe; phone stacks title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061e28);--ink:light-dark(#0A3241,#e8f1f4);--soft:light-dark(#4a6470,#a9bec6);--teal:#0A3241;--blue:#00ABDB;--panel:light-dark(#F0F0F0,#0c2a37);--line:light-dark(#d6dde0,#1d4253);--card:light-dark(#fff,#103446);--green:#26A96C;--amber:#F0A202;--plum:#9C528B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--teal);color:#fff}
+.top .logo{height:40px;display:block;margin-bottom:28px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 16px;text-wrap:balance;max-width:20ch}
+.ask{font-size:18px;max-width:62ch;margin:0 0 28px;color:#d4e6ec}
+.ask b{color:#fff}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.muted{color:var(--soft)}
+.small{font-size:13px}
+.nav{display:flex;gap:6px 20px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
+.nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+/* browser frame used by every wireframe */
+.frame{background:var(--card);color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.22);border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.bar span{margin-left:10px;font-size:12px;color:var(--soft);background:var(--card);border-radius:4px;padding:2px 10px;flex:1;max-width:340px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--teal);color:#fff;font-size:14px;flex-wrap:wrap}
+.app img{height:22px}
+.app .sp{flex:1}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.btn{display:inline-block;background:var(--blue);color:#06222e;font-weight:700;font-size:13px;border-radius:6px;padding:7px 12px;white-space:nowrap}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+/* board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;padding:16px;overflow-x:auto;background:var(--panel)}
+.col h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between;color:var(--soft)}
+.job{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.35}
+.job b{display:block;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--soft);font-size:12px}
+.tag{border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-v{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--ink)}
+.t-fb{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(--ink)}
+.t-ok{background:color-mix(in srgb,var(--green) 25%,transparent);color:var(--ink)}
+.cap{font-size:13px;color:#a9c7d1;margin-top:12px}
+/* step flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:24px;counter-reset:s}
+.st{padding:16px 16px 16px 0;border-top:4px solid var(--blue);position:relative}
+.st:nth-child(n+4){border-top-color:var(--green)}
+.st h3{margin-top:10px}
+.st p{font-size:15px;margin:0}
+.who{font-size:13px;font-weight:600;color:var(--soft)}
+/* sections with wireframe beside text */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.split+.split{margin-top:clamp(40px,6vw,72px)}
+.split ul{padding-left:20px;margin:8px 0 0}
+.split li{margin-bottom:8px}
+.alt{background:var(--panel)}
+/* job page wireframe */
+.jp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0}
+.jp>div{padding:16px}
+.jp .side{border-left:1px solid var(--line);background:var(--panel)}
+.crumb{font-size:12px;color:var(--soft);margin-bottom:4px}
+.jt{font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px;font-size:13px}
+.tools .sp{flex:1}
+.sel,.pg{border:1px solid var(--line);border-radius:6px;padding:5px 9px;white-space:nowrap;background:var(--card)}
+.viewer{background:#5d6d73;border-radius:6px;padding:16px;display:grid;place-items:center}
+.page{background:#fff;aspect-ratio:1/1.414;height:300px;max-width:100%;padding:14px;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ph{height:26%;background:linear-gradient(160deg,#0A3241 0 70%,#00ABDB 70% 73%,#0A3241 73%);border-radius:2px}
+.ln{height:6px;background:#c9d3d7;border-radius:3px}.w8{width:80%}.w7{width:70%}.w6{width:60%}.w5{width:50%}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;outline:2px solid #F0A202;outline-offset:2px}
+.tb i{height:8px;background:#e3ebee}
+.msg .tag{margin-left:4px}
+.msg.done{opacity:.7}
+.ver{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;background:var(--card)}
+.ver .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ver .row b{font-size:14px}
+.fbf{margin:8px 0 0 12px;padding:6px 8px;border-left:3px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent);font-size:12px}
+.msg{display:flex;gap:8px;margin-bottom:12px;font-size:13px;line-height:1.4}
+.msg p{margin:2px 0 0}
+.box{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:13px;color:var(--soft);background:var(--card);display:flex;justify-content:space-between;gap:8px;align-items:center}
+/* modal + sign in */
+.modal{padding:24px;background:var(--panel);display:grid;place-items:center}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;width:100%;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.drop{border:2px dashed var(--blue);border-radius:8px;padding:22px 12px;text-align:center;font-size:13px;margin:12px 0;color:var(--soft)}
+.opt{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.rad{width:16px;height:16px;border-radius:50%;border:2px solid var(--soft);flex:none}
+.rad.on{border:5px solid var(--blue)}
+.field{border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:14px;color:var(--soft);margin:4px 0 12px}
+.lbl{font-size:13px;font-weight:600}
+.signin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.signin .l{background:var(--teal);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.signin .l img{height:28px;width:auto;align-self:flex-start}
+.signin .r{padding:28px}
+.mail{padding:20px;font-size:14px}
+.mail .hd{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;font-size:13px;color:var(--soft)}
+/* tables, lists */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:not(:first-child){text-align:center;white-space:nowrap}
+th:not(:first-child){text-align:center}
+.y{color:var(--green);font-weight:700}.n{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.list li{padding:10px 0;border-top:1px solid var(--line)}
+.list li b{display:block}
+.qs{counter-reset:q;list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.qs li{padding:12px 0;border-top:2px solid var(--blue)}
+.qs li b{display:block;margin-bottom:2px}
+.end{background:var(--teal);color:#fff}
+.end p{color:#d4e6ec}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.steps div{border-top:2px solid var(--blue);padding-top:10px}
+.steps b{display:block;color:#fff}
+.steps span{font-size:14px;color:#cfe3ea}
+@media(max-width:900px){.hide-m{display:none}.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.split{grid-template-columns:minmax(0,1fr)}.split .txt{order:-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jp,.signin,.two,.qs{grid-template-columns:minmax(0,1fr)}.jp .side{border-left:0;border-top:1px solid var(--line)}.flow{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.signin .l{padding:20px}.hide-s{display:none}}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.phones figure{margin:0}
+.phones figcaption{font-size:14px;margin-top:12px;max-width:280px;margin-inline:auto}
+.phones figcaption b{display:block}
+.ph-f{width:100%;max-width:280px;margin:0 auto;aspect-ratio:9/18.5;background:var(--card);border:8px solid #10262f;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 28px rgba(0,0,0,.2);font-size:12px;position:relative}
+.ph-s{height:22px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:10px;font-weight:700;background:var(--teal);color:#fff;flex:none}
+.ph-h{background:var(--teal);color:#fff;padding:6px 12px 10px;display:flex;gap:8px;align-items:center;flex:none;font-size:13px}
+.ph-h img{height:16px}
+.ph-b{padding:10px;flex:1;overflow:hidden;background:var(--panel)}
+.grp{font-size:11px;font-weight:700;color:var(--soft);margin:6px 2px;display:flex;justify-content:space-between}
+.ph-b .job{margin-bottom:6px;padding:8px}
+.ph-b .job b{font-size:13px;margin-bottom:4px}
+.pv{background:#5d6d73;flex:1;display:grid;place-items:center;padding:12px;position:relative}
+.pv .page{height:auto;width:78%;padding:10px;gap:5px}
+.pv .ln{height:4px}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5}.dots i.on{opacity:1}
+.ph-bar{display:flex;gap:6px;padding:8px;background:var(--card);border-top:1px solid var(--line);flex:none}
+.ph-bar .btn{flex:1;text-align:center;font-size:12px;padding:9px 6px}
+.sheet2{position:absolute;left:0;right:0;bottom:0;height:64%;background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:8px 12px;display:flex;flex-direction:column}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.sheet2 .msg{font-size:12px;margin-bottom:8px}
+.sheet2 .av{width:24px;height:24px;font-size:9px}
+.sheet2 .box{margin-top:auto;font-size:12px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.em{background:var(--card);padding:12px;flex:1;font-size:12px;line-height:1.45}
+.em .from{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.em .from img{height:26px;width:26px;background:var(--teal);border-radius:50%;padding:4px}
+.em h5{font-size:14px;margin:0 0 8px;line-height:1.25}
+.em .btn{display:block;text-align:center;margin:12px 0;padding:10px}
+.em .thumb{height:90px;border-radius:4px;background:linear-gradient(160deg,#0A3241 0 70%,#00ABDB 70% 73%,#0A3241 73%)}
+.ok{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:8px;background:var(--card)}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800}
+.rec{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;text-align:left;width:100%;background:var(--panel)}
+.guest{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--ink);font-size:11px;padding:6px 12px;flex:none}
+.tabs{display:flex;gap:4px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:12px 0 0;font-size:13px;font-weight:600}
+.tabs span{padding:8px 0;color:var(--soft);white-space:nowrap}
+.tabs .on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--blue)}
+.bs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:16px}
+.spec{font-size:12px;margin-top:8px}
+.spec td{text-align:left!important;white-space:normal!important;padding:5px 6px}
+.spec td:first-child{color:var(--soft);width:42%}
+.fg{margin-bottom:10px}
+.fg h6{margin:0 0 4px;font-size:12px;color:var(--soft)}
+.fl{display:flex;gap:8px;align-items:center;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:4px}
+.fl .ic{width:22px;height:26px;border-radius:3px;flex:none;display:grid;place-items:center;font-size:8px;font-weight:800;color:#fff}
+@media(max-width:600px){.bs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.phones{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.board .job.new{animation:in .6s ease-out .4s both}@keyframes in{from{transform:translateY(-8px);opacity:0}}}
+/* print: A4 PDF with Pete's details on every page */
+@page{size:A4;margin:14mm 13mm 18mm;@bottom-left{content:"Pete Owen Design  \00B7  peteowendesign.co.uk";font:500 8.5pt Inter,Arial,sans-serif;color:#4a6470}@bottom-right{content:"Slaters Design Portal proposal  \00B7  Page " counter(page) " of " counter(pages);font:500 8.5pt Inter,Arial,sans-serif;color:#4a6470}}
+@page grey{background:#F0F0F0}
+@page teal{background:#0A3241;@bottom-left{color:#a9c7d1}@bottom-right{color:#a9c7d1}}
+@media print{
+html,body{background:transparent}
+.top{page:teal}
+.alt{page:grey}
+.end{page:teal;break-before:page}
+#scope .two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7mm}
+#scope .list li{padding:5px 0;font-size:9pt}
+#scope h2{font-size:14pt}
+:root{color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10pt;line-height:1.5}
+.nav{display:none}
+.band{padding:7mm 0}
+.top{padding-top:8mm}
+h1{font-size:25pt;margin-bottom:3mm}
+h2{font-size:17pt;break-after:avoid}
+.ask{font-size:10pt}
+p,li{orphans:3;widows:3}
+.frame{box-shadow:none;break-inside:avoid}
+.frame,.st,.list li,.qs li,.steps>div,figure,tr,.ver,.msg{break-inside:avoid}
+.split{grid-template-columns:minmax(0,1fr);gap:5mm}
+.split .txt{order:-1}
+.split{break-inside:avoid}
+.split+.split{margin-top:9mm}
+.flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 4mm;margin-top:4mm}
+.st{padding:8px 0 0}
+.st p{font-size:8.5pt}
+.st h3{font-size:11pt;margin-top:4px}
+#flow{padding-top:4mm}
+#flow h2{font-size:15pt}
+.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px;overflow:visible}
+.board .job{padding:7px;font-size:9pt}
+.board .job b{font-size:9.5pt}
+.board .meta .tag{white-space:normal}
+.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm;margin-top:5mm}
+.ph-f{max-width:270px;zoom:.66}
+.phones figcaption{font-size:8pt;max-width:165px}
+#signoff .list li{padding:5px 0}
+#signoff .two{gap:4mm}
+.page{height:250px}
+.pv .page{height:auto}
+#screens,#phone,#signoff,#files{break-before:page}
+#flow,#decide{break-inside:avoid}
+.top{padding-bottom:5mm}
+.top .logo{height:30px;margin-bottom:5mm}
+.cap{margin-top:6px;font-size:8pt}
+.top .ask{margin-bottom:5mm}
+.scroll{overflow:visible}
+.end{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <div class="wrap">
+  <img class="logo" src="SlatersHorizontal-BlueWhite-RGB.svg" alt="Slaters, Transformers &amp; Switchgear">
+  <h1>One shared home for every Slaters design job</h1>
+  <p class="ask">A proposal from Pete Owen Design for a <b>private, Slaters-branded online portal</b>. Pete, your marketing team and anyone you invite could use it to see where every job stands, find the latest version of each design and keep all feedback in one place instead of scattered across emails.</p>
+
+  <div class="frame" role="img" aria-label="Wireframe of the job board, with five columns of job cards">
+   <div class="bar"><i></i><i></i><i></i><span>portal.slaters… / jobs</span></div>
+   <div class="app"><img src="SlatersS.svg" alt=""><b>Design jobs</b><span class="hide-s" style="opacity:.85">Pipeline and ideas (6)</span><span class="sp"></span><span class="hide-m" style="text-decoration:underline">Brand guidelines</span><span class="btn">+ New job</span><span class="av" style="background:var(--blue)">PO</span></div>
+   <div class="board" id="board"></div>
+  </div>
+  <p class="cap">Wireframe of the job board. Every job is a card, and cards move left to right as work progresses. Job names and people shown are examples.</p>
+ </div>
+</header>
+
+<nav class="nav scroll" aria-label="Sections">
+ <a href="#flow">How a job works</a><a href="#screens">The screens</a><a href="#phone">On your phone</a><a href="#signoff">Sign-off without a login</a><a href="#access">Who can do what</a><a href="#scope">What's included</a><a href="#files">Files and security</a><a href="#decide">To agree</a><a href="#next">Next steps</a>
+</nav>
+
+<section class="band" id="flow">
+ <div class="wrap">
+  <h2>Every job follows the same five steps, so anyone can see where it stands</h2>
+  <p class="muted">The column names can be changed to match how Slaters likes to work.</p>
+  <div class="flow">
+   <div class="st"><span class="who">Slaters or Pete</span><h3>Brief</h3><p>A job is created with the brief, specs, deadline, people involved and supporting files such as partner logos.</p></div>
+   <div class="st"><span class="who">Pete</span><h3>In design</h3><p>Pete works on it. The card shows the job has started and when it's due.</p></div>
+   <div class="st"><span class="who">Slaters</span><h3>With Slaters</h3><p>A new version is uploaded and the team gets an email. They read it in the browser and comment alongside, or upload a marked-up PDF.</p></div>
+   <div class="st"><span class="who">Slaters</span><h3>Approved</h3><p>Someone at Slaters presses Approve on the final version. Their name and the date are recorded.</p></div>
+   <div class="st"><span class="who">Pete</span><h3>Done</h3><p>Final artwork and print files are attached. The job stays searchable for when it's needed again.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="screens">
+ <div class="wrap">
+
+  <div class="split">
+   <div class="txt">
+    <h2>Open a job and the design is right there to read and comment on</h2>
+    <p>No downloading needed. The PDF or image opens in the browser, with a comments box alongside it.</p>
+    <ul>
+     <li><b>View it in the browser.</b> Flick through the pages, zoom in on detail, or download it if you'd rather.</li>
+     <li><b>Comment as you read.</b> Each comment is tagged with the page you're on, so "Page 3: the spec table" needs no explaining.</li>
+     <li><b>Tick comments off.</b> Pete marks each one as done when it's in the next version, so nothing gets missed.</li>
+     <li><b>Every version is kept.</b> Switch between v1, v2 and v3, each with its own comments and any marked-up PDFs.</li>
+    </ul>
+   </div>
+   <div class="frame" role="img" aria-label="Wireframe of a job page with the PDF shown in a viewer and a comments panel beside it">
+    <div class="bar"><i></i><i></i><i></i><span>portal.slaters… / jobs / switchgear-leaflet</span></div>
+    <div class="jp">
+     <div>
+      <div class="crumb">Jobs › With Slaters</div>
+      <p class="jt">Switchgear product leaflet</p>
+      <div class="meta"><span class="tag t-fb">With Slaters</span><span>Due 18 Dec</span><span>A4, 4 pages</span></div>
+      <div class="tabs"><span class="on">Design</span><span>Brief and specs</span><span>Supporting files (10)</span></div>
+      <div class="tools"><span class="sel">v3 · latest ▾</span><span class="pg">‹ Page 3 of 4 ›</span><span class="pg hide-s">− 100% +</span><span class="sp"></span><span class="btn ghost">Download</span></div>
+      <div class="viewer" aria-hidden="true"><div class="page"><div class="ph"></div><div class="ln w8"></div><div class="ln w6"></div><div class="tb"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ln w7"></div><div class="ln w5"></div></div></div>
+      <div class="small muted" style="margin-top:8px">Earlier: <b>v2</b> · 4 comments, 1 marked-up PDF · <b>v1</b> · 6 comments</div>
+     </div>
+     <div class="side">
+      <h3 style="font-size:14px">Comments on v3</h3>
+      <div class="msg"><span class="av" style="background:var(--plum)">SM</span><div><b>Slaters marketing</b> <span class="tag t-v">Page 3</span><p>Spec table is right now. Can the 33kV row be bold?</p></div></div>
+      <div class="msg"><span class="av" style="background:var(--plum)">SM</span><div><b>Slaters marketing</b> <span class="tag t-v">Page 1</span><p>Love the cover photo.</p></div></div>
+      <div class="msg done"><span class="av" style="background:var(--blue)">PO</span><div><b>Pete</b> <span class="tag t-ok">Done</span><p>Phone number updated on the back page.</p></div></div>
+      <div class="box"><span>Comment on page 3…</span><span class="btn">Post</span></div>
+      <p style="margin-top:12px"><span class="btn ghost">Upload feedback</span> <span class="btn" style="background:var(--green);color:#fff">Approve v3</span></p>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="split">
+   <div class="txt">
+    <h2>The brief, the specs and every supporting file live with the job</h2>
+    <p>No more digging through emails for the paper stock or the partner's logo. Everything needed to do the job sits on its <b>Brief and specs</b> tab.</p>
+    <ul>
+     <li><b>Specs that suit the job.</b> Choose print, digital, exhibition or video, and the right questions appear: size, pages, stock, finish, quantity and printer for print, or sizes and formats for digital.</li>
+     <li><b>Supporting files, sorted.</b> Partner or third-party branding, copy, photos, printer templates and reference material, each in its own group.</li>
+     <li><b>Third-party branding kept separate.</b> A partner's logo pack and brand rules sit apart from Slaters' own, so they're used correctly.</li>
+     <li><b>Specs can change.</b> If the quantity or stock changes, it's updated in one place and everyone sees it, with the change noted in the job history.</li>
+    </ul>
+   </div>
+   <div class="frame" role="img" aria-label="Wireframe of the Brief and specs tab, with a print spec table and grouped supporting files">
+    <div class="bar"><i></i><i></i><i></i><span>portal.slaters… / jobs / switchgear-leaflet / brief</span></div>
+    <div style="padding:16px 16px 0">
+     <div class="crumb">Jobs › With Slaters</div>
+     <p class="jt">Switchgear product leaflet</p>
+     <div class="tabs"><span>Design</span><span class="on">Brief and specs</span><span>Supporting files (10)</span></div>
+    </div>
+    <div class="bs">
+     <div>
+      <h3 style="font-size:14px">Brief</h3>
+      <p class="small" style="margin:0">Four-page leaflet for the new switchgear range, co-branded with our distribution partner. For the trade show and the sales team.</p>
+      <table class="spec"><tbody>
+       <tr><td>Job type</td><td><span class="tag t-v">Print</span></td></tr>
+       <tr><td>Finished size</td><td>A4, 4 pages</td></tr>
+       <tr><td>Stock</td><td>350gsm silk</td></tr>
+       <tr><td>Finish</td><td>Matt laminate cover</td></tr>
+       <tr><td>Quantity</td><td>2,500</td></tr>
+       <tr><td>Bleed</td><td>3mm</td></tr>
+       <tr><td>Printer</td><td>To be confirmed</td></tr>
+       <tr><td>Delivery</td><td>16 Dec, Slaters head office</td></tr>
+      </tbody></table>
+     </div>
+     <div>
+      <div class="fg"><h6>Partner branding</h6>
+       <div class="fl"><span class="ic" style="background:var(--plum)">ZIP</span>Partner logo pack (EPS, PNG)</div>
+       <div class="fl"><span class="ic" style="background:#B80C09">PDF</span>Partner brand guidelines</div></div>
+      <div class="fg"><h6>Copy</h6>
+       <div class="fl"><span class="ic" style="background:#2b579a">DOC</span>Leaflet copy, final</div></div>
+      <div class="fg"><h6>Photos</h6>
+       <div class="fl"><span class="ic" style="background:var(--green)">JPG</span>Switchgear product shots (5)</div></div>
+      <div class="fg"><h6>Printer and reference</h6>
+       <div class="fl"><span class="ic" style="background:#B80C09">PDF</span>Printer's A4 template</div>
+       <div class="fl"><span class="ic" style="background:var(--amber)">IMG</span>Last year's leaflet</div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="split">
+   <div class="txt">
+    <h2>Prefer marking up the PDF? That works too</h2>
+    <p>For detailed changes, download the PDF, add comments in Adobe Acrobat, Preview or any PDF reader, and upload it back to the job.</p>
+    <ul>
+     <li>The portal asks whether the file is <b>feedback</b> or <b>a new version</b>, which keeps the history tidy.</li>
+     <li>Images, PDFs and Office files are all accepted.</li>
+     <li>Pete gets an email as soon as feedback arrives.</li>
+    </ul>
+   </div>
+   <div class="frame" role="img" aria-label="Wireframe of the upload window">
+    <div class="bar"><i></i><i></i><i></i><span>portal.slaters… / jobs / switchgear-leaflet</span></div>
+    <div class="modal">
+     <div class="sheet">
+      <h3>Upload to Switchgear product leaflet</h3>
+      <div class="drop"><b style="color:var(--ink)">Leaflet_v2_comments.pdf</b><br>2.4 MB · ready to upload</div>
+      <div class="lbl">This file is…</div>
+      <div class="opt"><span class="rad on"></span>Feedback on <b>v2</b></div>
+      <div class="opt"><span class="rad"></span>A new version (v3)</div>
+      <div class="opt"><span class="rad"></span>A supporting file (branding, copy, photos, specs)</div>
+      <div class="lbl" style="margin-top:12px">Add a note (optional)</div>
+      <div class="field">Mainly the spec table on page 3.</div>
+      <span class="btn">Upload</span> <span class="btn ghost" style="margin-left:6px">Cancel</span>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="split">
+   <div class="txt">
+    <h2>Only invited people can get in, and everyone is told when something changes</h2>
+    <p>Pete invites each person by email. They set their own password, or sign in with their Slaters work account (Microsoft, to be confirmed) if Slaters prefers.</p>
+    <p>Short emails are sent when a new version is ready, when feedback arrives and when a job is approved. Each email links straight to the job, so nobody has to hunt for it.</p>
+   </div>
+   <div class="frame" role="img" aria-label="Wireframes of the sign-in screen and a notification email">
+    <div class="bar"><i></i><i></i><i></i><span>portal.slaters… / sign-in</span></div>
+    <div class="signin">
+     <div class="l"><img src="SlatersHorizontal-BlueWhite-RGB.svg" alt=""><div><b style="font-size:20px">Design portal</b><p class="small" style="color:#cfe3ea;margin:4px 0 0">Pete Owen Design and Slaters marketing</p></div></div>
+     <div class="r">
+      <div class="lbl">Work email</div><div class="field">name@slaters…</div>
+      <div class="lbl">Password</div><div class="field">••••••••</div>
+      <span class="btn">Sign in</span>
+     </div>
+    </div>
+    <div class="mail" style="border-top:1px solid var(--line)">
+     <div class="hd">Email · Subject: <b style="color:var(--ink)">v3 of Switchgear product leaflet is ready to review</b></div>
+     <p style="margin:0 0 10px">Pete has uploaded a new version. Have a look, then approve it or leave your feedback.</p>
+     <span class="btn">Open the job</span>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="band" id="phone">
+ <div class="wrap">
+  <h2>On a phone, it's built for checking, commenting and approving</h2>
+  <p>It's a website, so there's nothing to install. It works in any phone browser, and "Add to Home Screen" gives people a Slaters icon that opens it like an app. Uploading new designs and admin stay mainly on a laptop.</p>
+  <div class="phones">
+   <figure>
+    <div class="ph-f" role="img" aria-label="Phone wireframe of the job list grouped by stage">
+     <div class="ph-s"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ph-h"><img src="SlatersS.svg" alt=""><b>Design jobs</b><span style="flex:1"></span><span class="av" style="background:var(--plum);width:24px;height:24px;font-size:9px">SM</span></div>
+     <div class="ph-b">
+      <div class="grp"><span>Waiting for you</span><span>2</span></div>
+      <div class="job"><b>Switchgear product leaflet</b><div class="meta"><span class="tag t-fb">v3 to review</span><span>Due 18 Dec</span></div></div>
+      <div class="job"><b>Website banners</b><div class="meta"><span class="tag t-fb">v2 to review</span><span>Due 9 Dec</span></div></div>
+      <div class="grp"><span>In design</span><span>2</span></div>
+      <div class="job"><b>Substation case study</b><div class="meta"><span>Due 15 Dec</span></div></div>
+      <div class="job"><b>LinkedIn ad set</b><div class="meta"><span>Due 11 Dec</span></div></div>
+      <div class="grp"><span>Brief · Approved · Done</span><span>5 ›</span></div>
+     </div>
+    </div>
+    <figcaption><b>The board becomes a list</b>Jobs waiting for Slaters come first. The other stages fold away underneath.</figcaption>
+   </figure>
+   <figure>
+    <div class="ph-f" role="img" aria-label="Phone wireframe of a design shown full screen with Comment and Approve buttons">
+     <div class="ph-s"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ph-h"><span>‹</span><b>Switchgear leaflet</b><span style="flex:1"></span><span class="tag" style="background:#fff;color:#0A3241">v3</span></div>
+     <div class="pv" aria-hidden="true"><div class="page"><div class="ph"></div><div class="ln w8"></div><div class="ln w6"></div><div class="tb"><i></i><i></i><i></i><i></i></div><div class="ln w7"></div><div class="ln w5"></div></div><div class="dots"><i></i><i></i><i class="on"></i><i></i></div></div>
+     <div class="ph-bar"><span class="btn ghost">Comment</span><span class="btn" style="background:var(--green);color:#fff">Approve</span></div>
+    </div>
+    <figcaption><b>The design fills the screen</b>Swipe between pages and pinch to zoom. Fast page previews load first, and the full PDF only downloads if someone asks for it.</figcaption>
+   </figure>
+   <figure>
+    <div class="ph-f" role="img" aria-label="Phone wireframe of comments sliding up over the design">
+     <div class="ph-s"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ph-h"><span>‹</span><b>Switchgear leaflet</b><span style="flex:1"></span><span class="tag" style="background:#fff;color:#0A3241">v3</span></div>
+     <div class="pv" aria-hidden="true"><div class="page"><div class="ph"></div><div class="ln w8"></div><div class="ln w6"></div><div class="tb"><i></i><i></i><i></i><i></i></div></div><div class="dim"></div>
+      <div class="sheet2"><div class="grab"></div><b style="font-size:13px;margin-bottom:8px">Comments · page 3</b>
+       <div class="msg"><span class="av" style="background:var(--plum)">SM</span><div><b>Slaters marketing</b><p>Can the 33kV row be bold?</p></div></div>
+       <div class="msg"><span class="av" style="background:var(--blue)">PO</span><div><b>Pete</b> <span class="tag t-ok">Done</span><p>Phone number updated.</p></div></div>
+       <div class="box"><span>Comment on page 3…</span><span class="btn">Post</span></div>
+      </div>
+     </div>
+    </div>
+    <figcaption><b>Comments slide up from the bottom</b>Each comment is tagged with the page you're on. Marking up PDFs works better on a laptop.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="signoff">
+ <div class="wrap">
+  <div class="two">
+   <div>
+    <h2>Someone who only needs to sign off one job doesn't need an account</h2>
+    <p>For a one-off approval, for example from the Managing Director, press <b>Send for sign-off</b> on the job and enter their email address. They get a link that opens that one job, ready to approve, with no password and nothing to set up.</p>
+   </div>
+   <ul class="list">
+    <li><b>Only that job</b>The link opens one job and one version. The board and all other jobs stay hidden.</li>
+    <li><b>Expires automatically</b>After 14 days, or as soon as the job is approved, whichever comes first.</li>
+    <li><b>Can be cancelled</b>One click switches the link off if it went to the wrong person.</li>
+    <li><b>Approval is recorded</b>Their name, email address, date and time are saved on the job. Pete and the marketing team get an email.</li>
+    <li><b>Optional extra check</b>Where firm proof is needed, a 6-digit code is emailed to them to enter before approving.</li>
+   </ul>
+  </div>
+  <div class="phones">
+   <figure>
+    <div class="ph-f" role="img" aria-label="Phone wireframe of the sign-off request email">
+     <div class="ph-s"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="em">
+      <div class="from"><img src="SlatersS.svg" alt=""><div><b>Slaters Design Portal</b><br><span class="muted">to Managing Director</span></div></div>
+      <h5>Switchgear product leaflet is ready for your sign-off</h5>
+      <div class="thumb" aria-hidden="true"></div>
+      <span class="btn">Open and review</span>
+      <p class="muted" style="margin:0">Sent by Slaters marketing. This link opens this job only and expires on 18 Dec.</p>
+     </div>
+    </div>
+    <figcaption><b>One email, one button</b>The request arrives in their normal inbox. There's no account to create and no password.</figcaption>
+   </figure>
+   <figure>
+    <div class="ph-f" role="img" aria-label="Phone wireframe of the sign-off screen with Approve and Request changes buttons">
+     <div class="ph-s"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ph-h"><img src="SlatersS.svg" alt=""><b>Switchgear leaflet</b><span style="flex:1"></span><span class="tag" style="background:#fff;color:#0A3241">v3</span></div>
+     <div class="guest">Sign-off request for Managing Director</div>
+     <div class="pv" aria-hidden="true"><div class="page"><div class="ph"></div><div class="ln w8"></div><div class="ln w6"></div><div class="tb"><i></i><i></i><i></i><i></i></div><div class="ln w7"></div><div class="ln w5"></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+     <div class="ph-bar"><span class="btn ghost">Request changes</span><span class="btn" style="background:var(--green);color:#fff">Approve</span></div>
+    </div>
+    <figcaption><b>Straight to the design</b>Swipe through the pages, then approve, or ask for changes with a comment.</figcaption>
+   </figure>
+   <figure>
+    <div class="ph-f" role="img" aria-label="Phone wireframe of the approval confirmation">
+     <div class="ph-s"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ph-h"><img src="SlatersS.svg" alt=""><b>Switchgear leaflet</b></div>
+     <div class="ok">
+      <div class="tick">✓</div>
+      <b style="font-size:16px">Approved, thank you</b>
+      <p class="muted small" style="margin:0">Pete and the marketing team have been told.</p>
+      <div class="rec"><b>Sign-off record</b><br>Version: v3<br>Approved by: Managing Director<br>Email: md@slaters…<br>Date: 4 Dec 2026, 10:42</div>
+     </div>
+    </div>
+    <figcaption><b>A clear record</b>The approval is saved on the job permanently, and the link stops working.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="access">
+ <div class="wrap two">
+  <div>
+   <h2>Who can do what</h2>
+   <p>Three simple roles. Anyone at Slaters can be given view-only access if they just need to see progress. People signing off a single job use a sign-off link instead and need no role at all.</p>
+  </div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th></th><th>Pete Owen Design</th><th>Slaters marketing</th><th>View only</th></tr></thead>
+    <tbody id="roles"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="scope">
+ <div class="wrap two">
+  <div>
+   <h2>The first version covers the day-to-day essentials</h2>
+   <ul class="list">
+    <li><b>Job board</b>Cards in columns, with filters for status and deadline.</li>
+    <li><b>Pipeline of upcoming jobs and ideas</b>A separate list for work that's coming but has no brief yet, plus ideas and nice-to-haves. Anyone can add one, and when it's ready it becomes a job with one click.</li>
+    <li><b>Job pages</b>Brief, deadline, people, status and full history.</li>
+    <li><b>Specs and supporting files</b>Print or digital specs for each job, plus partner branding, copy, photos and printer templates, grouped in one place.</li>
+    <li><b>Versions and feedback files</b>Upload, download, never overwritten.</li>
+    <li><b>View and comment in the browser</b>PDFs and images open on screen, with page-tagged comments alongside that can be ticked off.</li>
+    <li><b>Sign-off links</b>One-job approval links for people without an account, which expire and can be cancelled.</li>
+    <li><b>Works on phones</b>Job list, full-screen viewer and comments laid out for a phone, with fast page previews over mobile data.</li>
+    <li><b>Approve button</b>Records who approved which version, and when.</li>
+    <li><b>Email alerts</b>For new versions, new feedback and approvals.</li>
+    <li><b>Slaters branding</b>Inter, Slaters teal and blue, and the Slaters logo throughout.</li>
+    <li><b>Link to the Slaters brand guidelines</b>The existing online style guide, one click away for logos, colours and fonts.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Possible later additions, if they prove useful</h2>
+   <ul class="list">
+    <li><b>Comments pinned onto the design</b>Click an exact spot on the artwork to leave a note there. Page-tagged comments and marked-up PDFs cover this for now.</li>
+    <li><b>Side-by-side compare</b>v2 and v3 shown next to each other.</li>
+    <li><b>Weekly summary email</b>What's due, what's waiting and what's been approved.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="files">
+ <div class="wrap two">
+  <div>
+   <h2>Files stay private, are kept in the UK (TBC) and are never lost</h2>
+   <p>The portal runs on Google Firebase, the same secure cloud service behind many well-known apps.</p>
+  </div>
+  <ul class="list">
+   <li><b>Private by default</b>Files can only be opened by people signed in to the portal. There are no public links.</li>
+   <li><b>Stored in the UK (TBC)</b>Data and files can be kept in Google's London data centre.</li>
+   <li><b>Nothing overwritten</b>Every upload is kept. Only Pete can archive a job, and archived jobs can be restored.</li>
+   <li><b>Large print files are fine</b>Uploads of up to 250 MB per file (TBC), which covers print-ready PDFs.</li>
+   <li><b>Access removed instantly</b>When someone leaves Slaters, their access can be switched off straight away.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="decide">
+ <div class="wrap">
+  <h2>A few things to agree with Slaters before building</h2>
+  <ol class="qs">
+   <li><b>Who needs access?</b>Names and email addresses for the marketing team and anyone who should have view-only access.</li>
+   <li><b>Who can approve?</b>Can anyone on the marketing team approve, or only certain people? Which jobs need sign-off from someone outside the team, such as the MD, and should that use the extra code check?</li>
+   <li><b>Standard specs</b>Which details does Slaters usually give for print and digital jobs, and which printers are used most often?</li>
+   <li><b>Column names</b>Are Brief, In design, With Slaters, Approved and Done right, or does Slaters use other stages?</li>
+   <li><b>How people sign in</b>A simple email and password, or Slaters work accounts (Microsoft, to be confirmed)?</li>
+   <li><b>Email alerts</b>An email for every update, or one daily round-up?</li>
+   <li><b>Web address</b>A Slaters address such as portal.slaters…, or one hosted by Pete Owen Design?</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band end" id="next">
+ <div class="wrap">
+  <h2>Next steps</h2>
+  <p>Once the points above are agreed, the first version can be ready to try within two to three weeks.</p>
+  <div class="steps">
+   <div><b>Agree the details</b><span>A short call to go through the questions above.</span></div>
+   <div><b>Build</b><span>Pete builds the first version in Slaters branding.</span></div>
+   <div><b>Trial</b><span>One or two live jobs run through the portal alongside email.</span></div>
+   <div><b>Switch over</b><span>Adjust anything from the trial, then use the portal for all new jobs.</span></div>
+  </div>
+  <p class="small" style="margin-top:28px;color:#a9c7d1">Prepared by Pete Owen Design, December 2026. peteowendesign.co.uk. The wireframes show layout and flow only. Final screens will follow the Slaters brand guidelines.</p>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cols=[
+ ['Brief',[['Christmas e-card','Due 12 Dec','',''],['Exhibition stand graphics','Due 20 Jan','','']]],
+ ['In design',[['Substation case study','Due 15 Dec','v1','t-v'],['LinkedIn ad set','Due 11 Dec','','']]],
+ ['With Slaters',[['Switchgear product leaflet','Due 18 Dec','v3 · feedback in','t-fb',1],['Website banners','Due 9 Dec','v2','t-v']]],
+ ['Approved',[['Transformer datasheets','Approved 1 Dec','v4','t-ok']]],
+ ['Done',[['Van livery','Finished 21 Nov','Print files','t-ok'],['Business cards','Finished 14 Nov','Print files','t-ok']]]
+];
+const people=['var(--blue)','var(--plum)'];
+document.getElementById('board').innerHTML=cols.map(([name,jobs])=>`<div class="col"><h4><span>${esc(name)}</span><span>${jobs.length}</span></h4>${jobs.map(([t,d,tag,cls,isNew],i)=>`<div class="job${isNew?' new':''}"><b>${esc(t)}</b><div class="meta">${tag?`<span class="tag ${cls}">${esc(tag)}</span>`:''}<span>${esc(d)}</span><span class="av" style="background:${people[i%2]};width:22px;height:22px;font-size:9px;margin-left:auto">${i%2?'SM':'PO'}</span></div></div>`).join('')}</div>`).join('');
+
+const Y='<span class="y">Yes</span>',N='<span class="n">No</span>';
+const roles=[
+ ['See jobs, versions and comments',Y,Y,Y],
+ ['Download files',Y,Y,Y],
+ ['Comment on a version',Y,Y,N],
+ ['Upload feedback files',Y,Y,N],
+ ['Create a new job or brief',Y,Y,N],
+ ['Approve a version',N,Y,N],
+ ['Upload new design versions',Y,N,N],
+ ['Invite or remove people',Y,N,N],
+ ['Archive a job',Y,N,N]
+];
+document.getElementById('roles').innerHTML=roles.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
